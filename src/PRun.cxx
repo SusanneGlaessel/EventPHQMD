@@ -30,24 +30,14 @@ PRun::PRun()
     fIGlue(-1),
     fIPhqmd(-1),
     fINuclei(-1),
-    fIRes(-1),
     fIDilept(-1),
     fICq(-1),
     fIHard(-1),
-    fIDqpm(-1),
-    fEyuk(-1),
-    fEasy(-1),
-    fEpair(-1),
-    fEcoul(-1),
-    fEvasy(-1),
-    fEtapair(-1),
-    fIFragWig(-1),
-    fIRelQmd(-1),
-    fIAntiprot(0)
+    fIDqpm(-1)
 {
 };
 
-PRun::PRun(const char* generator, Int_t aProj, Int_t zProj, Int_t aTarg, Int_t zTarg, Float_t eLab, Float_t bMin, Float_t bMax, Int_t IBweight, Float_t DBimp, Int_t NUM, Int_t ISUBS, Float_t Tstart, Float_t Tfinal, Float_t dT, Int_t NTIME, Int_t Ieos, Int_t Iglue, Int_t Iphqmd, Int_t Inuclei, Int_t Ires, Int_t Idilept, Int_t Icq, Int_t Ihard, Int_t Idqpm, Int_t Eyuk, Int_t Easy, Int_t Epair, Int_t Ecoul, Float_t Evasy, Int_t Etapair, Int_t IfragWig, Int_t Irelqmd, Int_t Iantiprot)
+PRun::PRun(const char* generator, Int_t aProj, Int_t zProj, Int_t aTarg, Int_t zTarg, Float_t eLab, Float_t bMin, Float_t bMax, Int_t IBweight, Float_t DBimp, Int_t NUM, Int_t ISUBS, Float_t Tstart, Float_t Tfinal, Float_t dT, Int_t NTIME, Int_t Ieos, Int_t Iglue, Int_t Iphqmd, Int_t Inuclei, Int_t Idilept, Int_t Icq, Int_t Ihard, Int_t Idqpm)
   : TNamed("run","Run Header"),
     fGenerator(generator),
     fAProj(aProj),
@@ -69,20 +59,10 @@ PRun::PRun(const char* generator, Int_t aProj, Int_t zProj, Int_t aTarg, Int_t z
     fIGlue(Iglue),
     fIPhqmd(Iphqmd),
     fINuclei(Inuclei),
-    fIRes(Ires),
     fIDilept(Idilept),
     fICq(Icq),
     fIHard(Ihard),
-    fIDqpm(Idqpm),
-    fEyuk(Eyuk),
-    fEasy(Easy),
-    fEpair(Epair),
-    fEcoul(Ecoul),
-    fEvasy(Evasy),
-    fEtapair(Etapair),
-    fIFragWig(IfragWig),
-    fIRelQmd(Irelqmd),
-    fIAntiprot(Iantiprot)
+    fIDqpm(Idqpm)
 {
 
   fpProj = TMath::Sqrt(eLab*fProtonMass/2);
@@ -149,20 +129,11 @@ TString PRun::GetPropDyn() const
   return PropDyn;
 }
 
-TString PRun::GetResName() const
-{
-  TString ResName;
-  if(fIRes == 1) ResName = "all resonances with their decays";
-  if(fIRes == 2) ResName = "only nucleons";
-  if(fIRes == 3) ResName = "only nucleons & hyperons";
-  return ResName;
-}
-
 TString PRun::GetPhaseName() const
 {
   TString PhaseName;
-  if(fIGlue == 0) PhaseName = "with partonic QGP phase (PHSD mode)";
-  if(fIGlue == 1) PhaseName = "no QGP (HSD mode)";
+  if(fIGlue == 1) PhaseName = "with partonic QGP phase (PHSD mode)";
+  if(fIGlue == 0) PhaseName = "no QGP (HSD mode)";
   return PhaseName;
 }
 
@@ -214,11 +185,11 @@ void PRun::Print(Option_t* /*option*/) const
        << "Projectile charge                 : " << fZProj     << endl    
        << "Target mass number                : " << fATarg     << endl
        << "Target charge                     : " << fZTarg     << endl
-       << "Lab energy per nucleon            : " << fELab      << " AGeV"   << endl
-       << "Projectile momentum               : " << fpProj     << " AGeV/c" << endl
-       << "Target momentum                   : " << fpTarg     << " AGeV/c" << endl
-       << "Minimal impact parameter          : " << fBMin      << " fm"     << endl
-       << "Maximal impact parameter          : " << fBMax      << " fm"     << endl
+       << "Lab energy per nucleon            : " << setprecision(3) << fELab      << " AGeV"   << endl
+       << "Projectile momentum               : " << setprecision(3) << fpProj     << " AGeV/c" << endl
+       << "Target momentum                   : " << setprecision(3) << fpTarg     << " AGeV/c" << endl
+       << "Minimal impact parameter          : " << setprecision(2) << fBMin      << " fm"     << endl
+       << "Maximal impact parameter          : " << setprecision(2) << fBMax      << " fm"     << endl
        << "Impact parameter weighting        : " << fIBweight               << endl
        << "Impact parameter step             : " << fDBimp     << " fm"     << endl
        << "Number of parallel events         : " << fNUM                    << endl
@@ -232,20 +203,10 @@ void PRun::Print(Option_t* /*option*/) const
        << "Phase transition                  : " << GetPhaseName()          << endl
        << "Propagation dynamics              : " << GetPropDyn()            << endl
        << "Kinetic deuterons                 : " << GetYesNo(fINuclei)      << endl
-       << "Resoncances in MST/SACA           : " << GetResName()            << endl
        << "Dileptons                         : " << GetDilepName()          << endl
        << "Vector meson spectral function    : " << GetMesSpecName()        << endl
        << "With charm and bottom             : " << GetYesNo(fIHard)        << endl
        << "PHSD version                      : " << GetPHSDver()            << endl
-       << "Yukawa potential in SACA          : " << GetYesNo(fEyuk)         << endl
-       << "Asymmetry energy in SACA          : " << GetYesNo(fEasy)         << endl
-       << "Coul. energy for fragm. select.   : " << GetYesNo(fEcoul)        << endl
-       << "Struct. eff. in SACA              : " << GetYesNo(fEpair)        << endl
-       << "Asymm. pot. energy at norm. dens. : " << fEvasy      << " MeV"   << endl
-       << "Pairing pot. exponant in SACA     : " << GetYesNo(fEtapair)      << endl
-       << "Light clusters acc. to Wig. dens. : " << GetYesNo(fIFragWig)     << endl
-       << "Relaxation of inital nuclei dt=0.5: " << GetYesNo(fIRelQmd)      << endl
-       << "Antiproton beam (projectile)      : " << GetYesNo(TMath::Abs(fIAntiprot))    << endl
        << "------------------------------------------------------------"    << endl;
 
 }

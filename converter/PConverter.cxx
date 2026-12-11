@@ -24,7 +24,7 @@ using namespace std;
 
 // ------------------------- Initialisation -----------------------------------------------
 
-void PConverter::Init(TString indir, TString dataset, Bool_t CreatePHQMDout, Bool_t FreezeCoords, Bool_t CreateOutWithUnstable, Bool_t Convert, Bool_t ConvertMode, Bool_t ConvertAnti, Bool_t WriteUnigen, Bool_t WriteEventFreeze, Bool_t WriteEventFemto, Int_t firstevent)
+void PConverter::Init(TString indir, TString dataset, Bool_t CreatePHQMDout, Bool_t FreezeCoords, Bool_t CreateOutWithUnstable, Bool_t Convert, Int_t ConvertMode, Bool_t ConvertAnti, Bool_t WriteUnigen, Bool_t WriteEventFreeze, Bool_t WriteEventFemto, Int_t firstevent)
 {
   fFreezeCoords = FreezeCoords;
   fCreatePHQMDout = CreatePHQMDout;
@@ -620,35 +620,26 @@ void PConverter::CreatePHeader()
   fscanf(inputInfo, "%i %*[^\n]%*c", &Ihard);
   fscanf(inputInfo, "%i %*[^\n]%*c", &Idqpm);
   fscanf(inputInfo, "%i %*[^\n]%*c", &IBweight);
-  fscanf(inputInfo, "%*[^\n]%*c");
   fscanf(inputInfo, "%i %*[^\n]%*c", &Inuclei);
   fscanf(inputInfo, "%i %*[^\n]%*c", &Iphqmd);
+  fscanf(inputInfo, "%i %*[^\n]%*c", &Ieos);
   fscanf(inputInfo, "%*[^\n]%*c");
   fscanf(inputInfo, "%lf %*[^\n]%*c", &Tstart);
   fscanf(inputInfo, "%lf %*[^\n]%*c", &dT);
   fscanf(inputInfo, "%i %*[^\n]%*c", &NTIME);
-  fscanf(inputInfo, "%*[^\n]%*c");
-  fscanf(inputInfo, "%i %*[^\n]%*c", &Eyuk);
-  fscanf(inputInfo, "%i %*[^\n]%*c", &Easy);
-  fscanf(inputInfo, "%i %*[^\n]%*c", &Epair);
-  fscanf(inputInfo, "%i %*[^\n]%*c", &Ecoul);
-  fscanf(inputInfo, "%lf %*[^\n]%*c", &Evasy);
-  fscanf(inputInfo, "%lf %*[^\n]%*c", &Etapair);
-  fscanf(inputInfo, "%i %*[^\n]%*c", &Ieos);
-  fscanf(inputInfo, "%i %*[^\n]%*c", &Ires);  
-  fscanf(inputInfo, "%i %*[^\n]%*c", &IfragWig);
-  fscanf(inputInfo, "%*[^\n]%*c");
-  fscanf(inputInfo, "%i %*[^\n]%*c", &Irelqmd);
-  if (fscanf(inputInfo, "%i %*[^\n]%*c", &Iantiprot) == EOF)
+  if (fscanf(inputInfo, "%*[^\n]%*c")  == EOF)
     throw runtime_error("Unexpected end of file " + finputFileInfo + ".\n ");
 
+  fpheader = new PRun ("phqmd", aProj, zProj, aTarg, zTarg, eLab, bMin, bMax, IBweight, DBimp, NUM, ISUBS, Tstart, Tfinal, dT, NTIME, Ieos, Iglue, Iphqmd, Inuclei, Idilept, Icq, Ihard, Idqpm);
+  
   Int_t nEvents = NUM*ISUBS;
   cout << endl;
   cout << "Conversion of " << nEvents << " events with " << NTIME << " timesteps" <<endl;
   cout << endl;
   
-  fpheader = new PRun ("phqmd", aProj, zProj, aTarg, zTarg, eLab, bMin, bMax, IBweight, DBimp, NUM, ISUBS, Tstart, Tfinal, dT, NTIME, Ieos, Iglue, Iphqmd, Inuclei, Ires, Idilept, Icq, Ihard, Idqpm, Eyuk, Easy, Epair, Ecoul, Evasy, Etapair, IfragWig, Irelqmd, Iantiprot);
-
+  fpheader->Print();
+  cout << endl;
+  
   foutputPHQMD->cd();
   fpheader->Write();
 

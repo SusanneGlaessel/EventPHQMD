@@ -41,7 +41,7 @@ if [ "$ConvertToRoot" == 1 ]; then
     echo "Convert PHQMD output into root"
     export script_convert="convert_phqmd.C"
     mkdir -p $OUTROOT
-    if [ "$ConvertToRoot" == 1 ]; then
+    if [ "$ConvertAllClusters" == 1 ]; then
 	CLUSTERDIR=allclusters
     else
 	CLUSTERDIR=smallclusters
@@ -51,7 +51,10 @@ if [ "$ConvertToRoot" == 1 ]; then
     fi
     if [ "$WriteFreeze" == 1 ]; then
 	mkdir -p $OUTROOT/freeze/$CLUSTERDIR
-    fi	
+    fi
+    if [ "$WriteFemto" == 1 ]; then
+	mkdir -p $OUTROOT/femto/$CLUSTERDIR                                
+    fi 
 
     cd $CONVERTDIR/macro
     cp $script_convert $OUTROOT

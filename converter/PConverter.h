@@ -67,7 +67,7 @@ class PConverter
   ClusterEntry(Int_t pdgId, Int_t nProt, Int_t nBary0, Int_t nLamb, Int_t nSigm, Double_t br) : fPdgId(pdgId), fNProt(nProt), fNBary0(nBary0), fNLamb(nLamb), fNSigm(nSigm), fBR(br) {};
   };
 
-  void Init(TString indir = "", TString dataset = "", Bool_t CreatePHQMDout = kTRUE, Bool_t FreezeCoords = kFALSE, Bool_t CreateOutWithUnstable = kFALSE, Bool_t Convert = kFALSE, Bool_t ConvertMode = 0, Bool_t ConvertAnti = kTRUE, Bool_t WriteUnigen = kTRUE, Bool_t WriteEventFreeze = kFALSE,  Bool_t WriteEventFemto = kFALSE,  Int_t firstevent = 0);
+  void Init(TString indir = "", TString dataset = "", Bool_t CreatePHQMDout = kTRUE, Bool_t FreezeCoords = kFALSE, Bool_t CreateOutWithUnstable = kFALSE, Bool_t Convert = kFALSE, Int_t ConvertMode = 0, Bool_t ConvertAnti = kTRUE, Bool_t WriteUnigen = kTRUE, Bool_t WriteEventFreeze = kFALSE,  Bool_t WriteEventFemto = kFALSE,  Int_t firstevent = 0);
   
   void OpenPHQMDoutCreate();
   void OpenPHQMDoutRead();
