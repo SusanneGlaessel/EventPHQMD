@@ -112,7 +112,7 @@ void convert_phqmd(TString indir             = "",
 		   Int_t  ConvertMode        = 1,
 		   Bool_t ConvertAnti        = kTRUE,
 		   Bool_t WriteUnigen        = kTRUE,
-		   Bool_t WriteEventFreeze   = kTRUE,
+		   Bool_t WriteEventFreeze   = kFALSE,
 		   Bool_t WriteEventFemto    = kFALSE,
 		   Bool_t SavePHQMDout       = kTRUE)
 {

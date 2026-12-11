@@ -63,4 +63,4 @@ if [ "$ConvertToRoot" == 1 ]; then
 fi
 
 cd $SCRIPTDIR
-sbatch --job-name=${jobname} --partition=${partition} --time=${time} --array=${array} -D $LOGDIR -o %a_%A.out.log -e %a_%A.err.log --export=ALL -- $batchfile
+sbatch --job-name=${jobname} --partition=${partition} --time=${time} --array=${array} -D $LOGDIR -o %a_%A.out.log -e %a_%A.err.log --export=ALL -- $SCRIPTDIR/$batchfile
